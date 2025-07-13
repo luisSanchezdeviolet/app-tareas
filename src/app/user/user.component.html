@@ -1,6 +1,6 @@
 <div>
-    <button>
-        <img src="" alt="">
-        <span>Nombre</span>
+    <button (click)="userSelected()">
+        <img [src]="routeImage" [alt]="usuarioSeleccionado.nombre">
+        <span>{{usuarioSeleccionado.nombre}}</span>
     </button>
 </div>
