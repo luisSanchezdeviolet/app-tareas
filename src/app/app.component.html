@@ -10,7 +10,7 @@
         
     </ul>
     <!-- @if (userSelected) { -->
-        <app-works *ngIf="userSelected;else conditionalText" [nombre]="userSelected!.name"  />
+        <app-works *ngIf="userSelected;else conditionalText" [idUsuario]="userSelected.id" [nombre]="userSelected!.name"  />
     <!-- } @else { -->
     <ng-template #conditionalText>
       

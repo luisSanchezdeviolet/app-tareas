@@ -8,7 +8,10 @@
     </header>
 
     <ul>
-        <li></li>
+        @for (work of workUserSelected; track work.id) {
+            <li><app-work /></li>
+        }
+        
     </ul>
     
 </section>
