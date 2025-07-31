@@ -2,17 +2,20 @@
 
 <main>
     <ul id="users">
-        @for (user of users; track user.id) {
-            <li>
+        <!-- @for (user of users; track user.id) { -->
+            <li *ngFor="let user of users">
                 <app-user [user]="user" (selected)="selectedUsers($event)" />
             </li>
-        }
+        <!-- } -->
         
     </ul>
-    @if (userSelected) {
-        <app-works [nombre]="userSelected.name" />
-    } @else {
+    <!-- @if (userSelected) { -->
+        <app-works *ngIf="userSelected;else conditionalText" [nombre]="userSelected!.name"  />
+    <!-- } @else { -->
+    <ng-template #conditionalText>
+      
         <p id="textoCondicional">Selecciona un usuario de la lista</p>
-    }
+    </ng-template>
+    <!-- } -->
     
 </main>
