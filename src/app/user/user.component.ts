@@ -1,6 +1,18 @@
-import { Component } from '@angular/core';
-import { FAKE_USERS } from '../fake-users';
-const indiceAleatorio = Math.floor(Math.random() * FAKE_USERS.length);
+import { Component, Input, input, computed, Output, EventEmitter, output } from '@angular/core';
+
+interface User {
+    id: string,
+    avatar: string,
+    name: string;
+  }
+
+// type User = {
+//     id: string,
+//     avatar: string,
+//     name: string;
+//   }
+
+
 
 @Component({
   selector: 'app-user',
@@ -9,16 +21,21 @@ const indiceAleatorio = Math.floor(Math.random() * FAKE_USERS.length);
   styleUrl: './user.component.css'
 })
 export class UserComponent {
-  usuarioSeleccionado = FAKE_USERS[indiceAleatorio];
+  @Input({required: true}) user!: User;
+  @Output() selected = new EventEmitter<string>();
+  // selected = output<string>();
+  // avatar = input.required<string>();
+  // nombre = input.required<string>();
 
-  get routeImage(){
-    return 'assets/usuarios/'+this.usuarioSeleccionado.avatar;
+  get routeImage() {
+    return 'assets/usuarios/'+this.user.avatar;
   }
 
 
+  // routeImage = computed(() => 'assets/usuarios/'+this.avatar());
+  
   userSelected() {
-    const indiceAleatorio = Math.floor(Math.random() * FAKE_USERS.length);
-    this.usuarioSeleccionado = FAKE_USERS[indiceAleatorio];
+    this.selected.emit(this.user.id);
   }
 
 }
