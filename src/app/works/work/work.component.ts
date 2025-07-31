@@ -1,4 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+
+
+interface Work {
+    id: string,
+    idUsuario: string,
+    titulo: string,
+    resumen: string,
+    expira: string,
+}
+
 
 @Component({
   selector: 'app-work',
@@ -8,5 +18,7 @@ import { Component } from '@angular/core';
   styleUrl: './work.component.css'
 })
 export class WorkComponent {
+
+  @Input() work!: Work;
 
 }
