@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { WorkComponent } from './work/work.component';
 import { NewWorkComponent } from './new-work/new-work.component';
+import { taskInfo } from './work/work.model';
 
 @Component({
   selector: 'app-works',
@@ -54,6 +55,18 @@ export class WorksComponent {
 
 
   cancelTask() {
+    this.addingWork = false;
+  }
+
+  addTask(taskInfo: taskInfo) {
+    this.works.push({
+      id: new Date().getTime.toString(),
+      titulo: taskInfo.titulo,
+      resumen: taskInfo.resumen,
+      expira: taskInfo.fecha,
+      idUsuario: this.idUsuario
+    });
+
     this.addingWork = false;
   }
 

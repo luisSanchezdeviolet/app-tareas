@@ -5,3 +5,10 @@ export interface Work {
     resumen: string,
     expira: string,
 }
+
+
+export interface taskInfo {
+    titulo: string, 
+    resumen: string, 
+    fecha: string
+}
