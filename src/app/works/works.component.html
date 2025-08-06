@@ -1,9 +1,13 @@
+@if (addingWork == true) {
+    <app-new-work (cancel)="cancelTask()" />
+}
+
 <section id="works">
     <header>
         <h2>Tareas de {{nombre}}</h2>
 
         <menu>
-            <button>Agregar Tarea Nueva</button>
+            <button (click)="createTask()">Agregar Tarea Nueva</button>
         </menu>
     </header>
 

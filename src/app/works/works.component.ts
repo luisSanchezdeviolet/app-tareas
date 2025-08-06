@@ -1,16 +1,19 @@
 import { Component, Input } from '@angular/core';
 import { WorkComponent } from './work/work.component';
+import { NewWorkComponent } from './new-work/new-work.component';
 
 @Component({
   selector: 'app-works',
   standalone: true,
-  imports: [WorkComponent],
+  imports: [WorkComponent, NewWorkComponent],
   templateUrl: './works.component.html',
   styleUrl: './works.component.css'
 })
 export class WorksComponent {
   @Input({required: true}) idUsuario!: string;
   @Input({required: true}) nombre!: string;
+  addingWork: boolean = false;
+
   works = [
     {
       id: 't1',
@@ -42,6 +45,16 @@ export class WorksComponent {
 
   completingTask(id: string) {
     this.works = this.works.filter((work) => work.id !== id)
+  }
+
+  createTask() {
+    this.addingWork = true;
+
+  }
+
+
+  cancelTask() {
+    this.addingWork = false;
   }
 
 }
