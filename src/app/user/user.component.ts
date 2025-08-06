@@ -1,10 +1,6 @@
 import { Component, Input, input, computed, Output, EventEmitter, output } from '@angular/core';
+import { User } from './user.model';
 
-interface User {
-    id: string,
-    avatar: string,
-    name: string;
-  }
 
 // type User = {
 //     id: string,
@@ -22,6 +18,7 @@ interface User {
 })
 export class UserComponent {
   @Input({required: true}) user!: User;
+  @Input({required: true}) selectection!: boolean;
   @Output() selected = new EventEmitter<string>();
   // selected = output<string>();
   // avatar = input.required<string>();

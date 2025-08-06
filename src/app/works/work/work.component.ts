@@ -1,13 +1,5 @@
-import { Component, Input } from '@angular/core';
-
-
-interface Work {
-    id: string,
-    idUsuario: string,
-    titulo: string,
-    resumen: string,
-    expira: string,
-}
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Work } from './work.model';
 
 
 @Component({
@@ -19,6 +11,12 @@ interface Work {
 })
 export class WorkComponent {
 
-  @Input() work!: Work;
+  @Input({required: true}) work!: Work;
+  @Output() finished = new EventEmitter<string>();
+
+  completingTask() {
+    this.finished.emit(this.work.id);
+  }
+
 
 }

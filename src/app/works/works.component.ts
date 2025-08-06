@@ -40,4 +40,8 @@ export class WorksComponent {
     return this.works.filter((work) => work.idUsuario === this.idUsuario);
   }
 
+  completingTask(id: string) {
+    this.works = this.works.filter((work) => work.id !== id)
+  }
+
 }

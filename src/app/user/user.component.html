@@ -1,5 +1,5 @@
 <div>
-    <button (click)="userSelected()">
+    <button [class.active]="selectection" (click)="userSelected()">
         <img [src]="routeImage" [alt]="user.name">
         <span>{{user.name}}</span>
     </button>

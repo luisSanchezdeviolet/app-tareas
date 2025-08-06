@@ -9,7 +9,7 @@
 
     <ul>
         @for (work of workUserSelected; track work.id) {
-            <li><app-work [work]="work" /></li>
+            <li><app-work  [work]="work" (finished)="completingTask($event)" /></li>
         }
         
     </ul>
