@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { taskInfo } from '../work/work.model';
+import { TaskService } from '../works.service';
 
 @Component({
   selector: 'app-new-work',
@@ -11,22 +12,25 @@ import { taskInfo } from '../work/work.model';
 })
 export class NewWorkComponent {
 
-  @Output() cancel = new EventEmitter<void>();
-  @Output() add = new EventEmitter<taskInfo>()
+  @Input({required: true}) idUser!: string;
+
+  @Output() close = new EventEmitter<void>();
   titleInput = '';
   summaryInput = '';
   dateInput = '';
+  private taskService = inject(TaskService)
 
   cancelTask() {
-    this.cancel.emit();
+    this.close.emit();
   }
 
   sendTask() {
-    this.add.emit({
+    this.taskService.addTask({
       titulo: this.titleInput,
       resumen: this.summaryInput,
       fecha: this.dateInput
-    });
+    }, this.idUser)
+    this.close.emit();
   }
 
 }

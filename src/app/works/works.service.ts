@@ -1,6 +1,9 @@
+import { Injectable } from "@angular/core";
 import { taskInfo } from "./work/work.model";
 
-class WorksService {
+
+@Injectable({providedIn:'root'})
+export class TaskService {
     private tasks = [
     {
       id: 't1',

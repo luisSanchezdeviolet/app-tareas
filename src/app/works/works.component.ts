@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { WorkComponent } from './work/work.component';
 import { NewWorkComponent } from './new-work/new-work.component';
 import { taskInfo } from './work/work.model';
+import { TaskService } from './works.service';
 
 @Component({
   selector: 'app-works',
@@ -15,16 +16,16 @@ export class WorksComponent {
   @Input({required: true}) nombre!: string;
   addingWork: boolean = false;
 
+  constructor(private taskService: TaskService){
+  }
   
 
 
   get workUserSelected() {
-    return this.works.filter((work) => work.idUsuario === this.idUsuario);
+    return this.taskService.getTasksbyUser(this.idUsuario);
   }
 
-  completingTask(id: string) {
-    this.works = this.works.filter((work) => work.id !== id)
-  }
+  
 
   createTask() {
     this.addingWork = true;
@@ -36,10 +37,6 @@ export class WorksComponent {
     this.addingWork = false;
   }
 
-  addTask(taskInfo: taskInfo) {
-    
-
-    this.addingWork = false;
-  }
+  
 
 }

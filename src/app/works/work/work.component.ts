@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { Work } from './work.model';
 import { CardComponent } from '../../shared/card/card.component';
 import { DatePipe } from '@angular/common';
+import { TaskService } from '../works.service';
 
 
 @Component({
@@ -14,10 +15,10 @@ import { DatePipe } from '@angular/common';
 export class WorkComponent {
 
   @Input({required: true}) work!: Work;
-  @Output() finished = new EventEmitter<string>();
+  private taskService = inject(TaskService);
 
   completingTask() {
-    this.finished.emit(this.work.id);
+    this.taskService.deleteTask(this.work.id)
   }
 
 

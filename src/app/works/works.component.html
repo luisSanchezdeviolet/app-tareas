@@ -1,5 +1,5 @@
 @if (addingWork == true) {
-    <app-new-work (cancel)="cancelTask()" (add)="addTask($event)" />
+    <app-new-work [idUser]="idUsuario" (close)="cancelTask()"  />
 }
 
 <section id="works">
@@ -13,7 +13,7 @@
 
     <ul>
         @for (work of workUserSelected; track work.id) {
-            <li><app-work  [work]="work" (finished)="completingTask($event)" /></li>
+            <li><app-work  [work]="work" /></li>
         }
         
     </ul>
