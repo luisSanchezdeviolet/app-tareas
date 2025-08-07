@@ -1,6 +1,8 @@
-<article>
-    <h2>{{work.titulo}}</h2>
-    <time>{{work.expira}}</time>
-    <p>{{work.resumen}}</p>
-    <p class="acciones"> <button (click)="completingTask()">Terminada</button>  </p>
-</article>
+<app-card>
+    <article>
+        <h2>{{work.titulo}}</h2>
+        <time>{{work.expira | date: 'fullDate' }}</time>
+        <p>{{work.resumen}}</p>
+        <p class="acciones"> <button (click)="completingTask()">Terminada</button>  </p>
+    </article>
+</app-card>
