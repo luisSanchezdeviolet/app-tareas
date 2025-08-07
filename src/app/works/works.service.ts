@@ -28,6 +28,13 @@ export class TaskService {
     },
   ]
 
+  consturctor() {
+    const tasks = localStorage.getItem('tasks');
+    if(tasks) {
+        this.tasks = JSON.parse(tasks);
+    }
+  }
+
   getTasksbyUser(idUser: string) {
     return this.tasks.filter((task) => task.idUsuario === idUser);
   }
@@ -40,11 +47,18 @@ export class TaskService {
       expira: taskInfo.fecha,
       idUsuario: idUser
     });
+
+    this.saveTasks();
   }
 
 
   deleteTask(id: string) {
     this.tasks = this.tasks.filter((task) => task.id !== id)
+    this.saveTasks();
+  }
+
+  private saveTasks() {
+    localStorage.setItem('tasks', JSON.stringify(this.tasks))
   }
 
 }
