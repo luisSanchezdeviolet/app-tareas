@@ -28,7 +28,7 @@ export class TaskService {
     },
   ]
 
-  consturctor() {
+  constructor() {
     const tasks = localStorage.getItem('tasks');
     if(tasks) {
         this.tasks = JSON.parse(tasks);
@@ -40,7 +40,7 @@ export class TaskService {
   }
 
   addTask(taskInfo: taskInfo, idUser: string) {
-    this.tasks.push({
+    this.tasks.unshift({
       id: new Date().getTime.toString(),
       titulo: taskInfo.titulo,
       resumen: taskInfo.resumen,
