@@ -1,12 +1,9 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { taskInfo } from '../work/work.model';
 import { TaskService } from '../works.service';
 
 @Component({
   selector: 'app-new-work',
-  standalone: true,
-  imports: [FormsModule],
+  standalone: false,
   templateUrl: './new-work.component.html',
   styleUrl: './new-work.component.css'
 })

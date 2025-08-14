@@ -1,14 +1,11 @@
 import { Component, inject, Input } from '@angular/core';
 import { Work } from './work.model';
-import { CardComponent } from '../../shared/card/card.component';
-import { DatePipe } from '@angular/common';
 import { TaskService } from '../works.service';
 
 
 @Component({
   selector: 'app-work',
-  standalone: true,
-  imports: [CardComponent, DatePipe],
+  standalone: false,
   templateUrl: './work.component.html',
   styleUrl: './work.component.css'
 })

@@ -1,14 +1,9 @@
 import { Component } from '@angular/core';
-import { HeaderComponent } from "./header/header.component";
-import { UserComponent } from './user/user.component';
 import { FAKE_USERS } from './fake-users';
-import { WorksComponent } from './works/works.component';
-import { NgFor, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-raiz',
-  standalone: true,
-  imports: [HeaderComponent, UserComponent, WorksComponent, NgFor, NgIf],
+  standalone: false,
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
